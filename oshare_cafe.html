@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おしゃれなカフェ</title>
+<style>
+:root{--cream:#fff8ed;--pink:#f4b8c8;--brown:#765044;--green:#a9c6a0;--gold:#e9bd69}
+*{box-sizing:border-box}body{margin:0;background:#f8eee4;color:var(--brown);font-family:"Yu Gothic",Meiryo,sans-serif}
+header{background:#fffaf3;border-bottom:3px solid #ead7c5;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(21px,4vw,30px);margin:0;color:#a66d70} .stats{display:flex;gap:9px;flex-wrap:wrap}.pill{background:#fff;border:2px solid #ead7c5;border-radius:20px;padding:7px 12px;font-weight:bold}
+main{max-width:1100px;margin:18px auto;padding:0 14px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.panel{background:#fffaf4;border:2px solid #ead7c5;border-radius:18px;padding:15px;box-shadow:0 4px 0 #e8d7c8}
+h2{font-size:19px;margin:0 0 12px;color:#a66d70}
+.cafe{min-height:330px;background:linear-gradient(#f6e7dc 0 72%,#c6a48a 72%);border-radius:14px;position:relative;overflow:hidden;padding:15px}
+.window{position:absolute;right:22px;top:18px;width:115px;height:100px;background:#c8e6e7;border:9px solid #fff7ec;border-radius:8px;box-shadow:inset 0 0 0 2px #9eb7ae}
+.sun{position:absolute;right:38px;top:30px;background:#f6d78c;width:25px;height:25px;border-radius:50%}
+.shelf{position:absolute;left:20px;top:42px;width:45%;height:10px;background:#a77b60;border-radius:5px;box-shadow:0 44px #a77b60}
+.jar{position:absolute;left:28px;top:15px;font-size:25px}.plant{position:absolute;right:28px;bottom:82px;font-size:48px}
+.counter{position:absolute;left:7%;right:7%;bottom:50px;height:80px;background:#b98262;border:8px solid #f0d5b7;border-radius:12px 12px 5px 5px}
+.counter:before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:#e8c59e;border-radius:6px}
+.machine{position:absolute;left:18%;bottom:135px;font-size:55px}.cake{position:absolute;left:48%;bottom:136px;font-size:42px}
+.customer{position:absolute;right:18%;bottom:135px;font-size:55px;transition:transform .3s}.sign{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff8ee;border:2px solid #d7bca4;padding:7px 15px;border-radius:9px;font-weight:bold}
+.order{background:#fff;border:2px dashed #e5c9b8;border-radius:12px;padding:12px;margin-bottom:10px}
+.order strong{font-size:18px}.muted{color:#9a8174;font-size:13px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+button{border:0;border-radius:11px;padding:11px 9px;background:#e9c3c7;color:#68484a;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #d4a5aa}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.green{background:#c5d8b9;box-shadow:0 3px 0 #a8c19b}.gold{background:#f3d99e;box-shadow:0 3px 0 #dfc17d}
+.bottom{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shopitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0e3d8}
+.shopitem:last-child{border:0}.shopitem button{white-space:nowrap}
+#message{min-height:24px;color:#a66d70;font-weight:bold;margin:10px 0 0}
+#log{font-size:13px;line-height:1.7;max-height:105px;overflow:auto}
+footer{text-align:center;padding:15px;color:#a88e80;font-size:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}.cafe{min-height:300px}}
+</style>
+</head>
+<body>
+<header><h1>☕ おしゃれなカフェ</h1><div class="stats"><span class="pill">💰 <span id="money">300</span> 円</span><span class="pill">⭐ 評判 <span id="rep">1</span></span><span class="pill">📅 <span id="day">1</span> 日目</span><span class="pill">👥 来店 <span id="served">0</span> 人</span></div></header>
+<main>
+<section class="panel">
+<h2>🏡 あなたのカフェ</h2>
+<div class="cafe"><div class="sign">Maruran Café</div><div class="window"><div class="sun"></div></div><div class="shelf"></div><div class="jar">🫙 🌷</div><div class="machine">☕</div><div class="cake">🍰</div><div class="customer" id="customer">🧑🏻‍🦰</div><div class="plant">🪴</div><div class="counter"></div></div>
+<div id="message">いらっしゃいませ！注文を確認して、おいしいメニューを作ろう。</div>
+<div class="order" id="order"><strong>📋 お客様の注文</strong><div id="orderText">カフェラテを1つお願いします！</div><div class="muted" id="patience">お客様は待っています。</div></div>
+<div class="actions">
+<button onclick="make('latte')">☕ カフェラテを作る</button><button onclick="make('tea')">🫖 紅茶を作る</button>
+<button onclick="make('cake')">🍰 ケーキを用意</button><button class="green" onclick="serve()">🛎️ お客様に提供</button>
+</div>
+</section>
+<section class="panel">
+<h2>📖 メニュー・お店の情報</h2>
+<p>ドリンクやスイーツを作って、お客様に提供しましょう。注文どおりなら売上と評判がアップ！</p>
+<div class="order"><strong>本日の売上目標</strong><p style="font-size:26px;margin:7px 0">¥ <span id="target">500</span></p><div class="muted">売上累計：¥<span id="sales">0</span></div></div>
+<h2>🧺 今日の準備</h2><p>作ったメニュー：<b id="made">まだありません</b></p><p>材料：<b id="stock">コーヒー 5 / 茶葉 5 / ケーキ 5</b></p>
+<button class="gold" style="width:100%" onclick="nextDay()">🌙 お店を閉めて次の日へ</button>
+<p class="muted">※ 次の日になると材料が補充され、お客様の注文も新しくなります。</p>
+</section>
+<section class="panel bottom">
+<div><h2>✨ お店をアップグレード</h2><div class="shopitem"><span>🌼 お花のテーブル<br><small class="muted">お店の評判 +1</small></span><button onclick="upgrade('table',180)">180円で購入</button></div>
+<div class="shopitem"><span>💡 おしゃれな照明<br><small class="muted">お店の評判 +2</small></span><button onclick="upgrade('light',300)">300円で購入</button></div>
+<div class="shopitem"><span>🪴 グリーンの観葉植物<br><small class="muted">お店の評判 +1</small></span><button onclick="upgrade('plant',220)">220円で購入</button></div></div>
+<div><h2>📝 カフェ日記</h2><div id="log">・カフェをオープンしました！<br></div><p class="muted">注文をこなしてお金をため、素敵なお店に育てよう。</p><button class="green" onclick="saveGame()">💾 セーブする</button> <button onclick="loadGame()">📂 ロード</button> <button onclick="resetGame()">↻ はじめから</button></div>
+</section>
+</main><footer>おしゃれなカフェ — のんびり自分だけのお店を育てよう ☕</footer>
+<script>
+const menu={latte:{name:"カフェラテ",price:120,emoji:"☕"},tea:{name:"紅茶",price:100,emoji:"🫖"},cake:{name:"ケーキ",price:180,emoji:"🍰"}};
+let money=300,rep=1,day=1,served=0,sales=0,target=500,stock={latte:5,tea:5,cake:5},made=null,order=null,upgrades=[];
+const customers=["🧑🏻‍🦰","👩🏻","👨🏽","👩🏼‍🦱","🧑🏾","👨🏻‍🦰","👩🏽‍🦰"];
+function newOrder(){let keys=Object.keys(menu);order=keys[Math.floor(Math.random()*keys.length)];made=null;document.getElementById("orderText").textContent=menu[order].emoji+" "+menu[order].name+"を1つお願いします！";document.getElementById("made").textContent="まだありません";document.getElementById("customer").textContent=customers[Math.floor(Math.random()*customers.length)];}
+function msg(t){document.getElementById("message").textContent=t}
+function log(t){let el=document.getElementById("log");el.innerHTML="・"+t+"<br>"+el.innerHTML}
+function render(){["money","rep","day","served","sales","target"].forEach(id=>document.getElementById(id).textContent=({money,rep,day,served,sales,target})[id]);document.getElementById("stock").textContent=`コーヒー ${stock.latte} / 茶葉 ${stock.tea} / ケーキ ${stock.cake}`;}
+function make(k){if(stock[k]<=0){msg("材料が足りません！次の日に補充されます。");return}stock[k]--;made=k;document.getElementById("made").textContent=menu[k].emoji+" "+menu[k].name;msg(menu[k].name+"ができました！注文と合っているかな？");render()}
+function serve(){if(!made){msg("先にメニューを作ってね！");return}if(made===order){let earn=menu[order].price+rep*5;money+=earn;sales+=earn;served++;rep++;msg("大成功！ "+menu[order].name+"を気に入ってもらえました♪ +"+earn+"円");log(menu[order].name+"を提供。+"+earn+"円");newOrder()}else{rep=Math.max(1,rep-1);msg("あれれ、注文と違うみたい。もう一度作ってみよう！");made=null;document.getElementById("made").textContent="まだありません"}render()}
+function nextDay(){day++;stock={latte:5,tea:5,cake:5};sales=0;target=500+(day-1)*150;newOrder();msg("新しい1日がスタート！材料を補充しました。");log(day+"日目が始まりました");render()}
+function upgrade(k,cost){if(upgrades.includes(k)){msg("これは購入済みです！");return}if(money<cost){msg("お金が足りません。お客様に商品を提供して稼ごう！");return}money-=cost;upgrades.push(k);rep+=k==="light"?2:1;msg("お店がもっと素敵になりました！評判アップ♪");log("お店をアップグレードしました");render()}
+function saveGame(){localStorage.setItem("cafeSave",JSON.stringify({money,rep,day,served,sales,target,stock,upgrades}));msg("セーブしました！次回も続きから遊べます。")}
+function loadGame(){let s=localStorage.getItem("cafeSave");if(!s){msg("セーブデータがありません。");return}Object.assign(window,{});let d=JSON.parse(s);money=d.money;rep=d.rep;day=d.day;served=d.served;sales=d.sales;target=d.target;stock=d.stock;upgrades=d.upgrades;newOrder();render();msg("セーブデータをロードしました！")}
+function resetGame(){if(!confirm("最初からやり直しますか？"))return;localStorage.removeItem("cafeSave");money=300;rep=1;day=1;served=0;sales=0;target=500;stock={latte:5,tea:5,cake:5};upgrades=[];newOrder();render();msg("新しいカフェをオープンしました！")}
+newOrder();render();
+</script>
+</body></html>
